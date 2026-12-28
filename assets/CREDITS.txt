@@ -1,0 +1,7 @@
+Concept photo credits (rough mocks — replace/confirm licence before any public launch):
+- gbt.jpg: Robert C. Byrd Green Bank Telescope, via Wikimedia Commons
+  "Green Bank Telescope NRAO (cropped).jpg" — NRAO/AUI/NSF (public.nrao.edu gallery)
+  https://upload.wikimedia.org/wikipedia/commons/a/ad/Green_Bank_Telescope_NRAO_%28cropped%29.jpg
+- pks.jpg: Parkes Radio Telescope at night, CSIRO ScienceImage 2720 (Robert Kerton), via Wikimedia Commons
+  "CSIRO ScienceImage 2720 Parkes Radio Telescope.jpg"
+  https://commons.wikimedia.org/wiki/File:CSIRO_ScienceImage_2720_Parkes_Radio_Telescope.jpg

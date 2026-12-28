@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Concept J — Cosmos Depth · Signal Hunters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--panel:#0D0D0D;--line:#2A2A2A;--txt:#F5F5F2;--mut:#9A9A9A;--btn:#F5F5F2;--btntxt:#000;--glass:rgba(16,16,18,.72);--segthumb:transparent}
+body.light{--bg:#EFEBE0;--panel:#FFFFFF;--line:#D8D3C2;--txt:#111110;--mut:#6B6860;--btn:#111110;--btntxt:#F5F5F2;--glass:rgba(255,255,255,.78);--segthumb:rgba(255,255,255,.7)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:Inter,system-ui,sans-serif;transition:background .4s,color .4s;overflow-x:hidden}
+body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E")}
+.serif{font-family:Newsreader,Georgia,serif;font-style:italic}
+.mono{font-family:ui-monospace,monospace}
+
+/* ---------- nav ---------- */
+.nav{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:22px;padding:20px 28px;z-index:20;font-size:13px}
+.nav .brand{color:#F5F5F2;font-weight:700;letter-spacing:.04em;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.nav .sp{flex:1}.nav a{color:#CFCFC8;text-decoration:none}
+.pillbtn{background:var(--btn);color:var(--btntxt);border-radius:999px;padding:9px 18px;font-weight:600;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.45)}
+.nav a.pillbtn{color:var(--btntxt)}
+.ghostbtn{border:1px solid rgba(255,255,255,.35);color:#F5F5F2;border-radius:999px;padding:8px 16px;text-decoration:none;backdrop-filter:blur(8px)}
+
+/* ---------- hero : layered depth ---------- */
+.hero{min-height:108vh;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding:120px 20px 130px;text-align:center;perspective:1200px}
+.hero-bg{position:absolute;inset:-4%;z-index:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;filter:brightness(.5) saturate(1.15)}
+.hero-shade{position:absolute;inset:0;z-index:1;background:
+ radial-gradient(ellipse 90% 55% at 50% 42%,transparent 30%,rgba(0,0,0,.55) 100%),
+ linear-gradient(to bottom,rgba(0,0,0,.35),transparent 28%,transparent 62%,var(--bg) 98%)}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);z-index:1;pointer-events:none}
+.orb.a{width:480px;height:480px;left:8%;top:6%;background:rgba(99,80,220,.34)}
+.orb.b{width:380px;height:380px;right:6%;bottom:8%;background:rgba(200,241,105,.16)}
+.wordmark{color:#F5F5F2;text-transform:uppercase;font-family:Archivo,sans-serif;font-weight:700;font-size:clamp(54px,10vw,128px);letter-spacing:-.02em;line-height:.94;position:relative;z-index:3;text-shadow:0 6px 40px rgba(0,0,0,.65),0 2px 10px rgba(0,0,0,.8)}
+.wordmark sup{font-size:.26em;vertical-align:super}
+.tag{position:relative;z-index:4;color:#D8D8D2;font-size:15px;margin-top:18px;text-shadow:0 2px 12px #000}
+.creditline{position:relative;z-index:4;margin-top:16px;font-size:10.5px;letter-spacing:.22em;line-height:1.9;color:rgba(255,255,255,.74);text-shadow:0 2px 10px #000;text-transform:uppercase}
+.tag .inl{border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:3px 12px;color:#fff;background:rgba(0,0,0,.35);backdrop-filter:blur(6px)}
+.cta{position:relative;z-index:5;display:flex;gap:12px;margin-top:28px;flex-wrap:wrap;justify-content:center}
+.cta a{border-radius:999px;padding:13px 26px;font-weight:600;text-decoration:none;font-size:14px;transition:transform .25s,box-shadow .25s}
+.cta .pri{background:#F5F5F2;color:#000;box-shadow:0 18px 40px rgba(0,0,0,.55)}
+.cta .pri:hover{transform:translateY(-3px);box-shadow:0 26px 50px rgba(0,0,0,.6)}
+.cta .sec{border:1px solid rgba(255,255,255,.45);color:#fff;background:rgba(0,0,0,.3);backdrop-filter:blur(10px)}
+.cta .sec:hover{transform:translateY(-3px)}
+.concept{position:absolute;top:84px;left:50%;transform:translateX(-50%);font-size:10.5px;letter-spacing:.24em;color:rgba(255,255,255,.75);z-index:6;font-family:ui-monospace,monospace;text-shadow:0 2px 10px #000}
+/* floating cards with real depth */
+.card{position:absolute;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.18);background:#111;
+ box-shadow:0 50px 90px rgba(0,0,0,.7),0 14px 34px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.18);
+ transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.card img{display:block;width:100%;height:100%;object-fit:cover}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.55),transparent 45%)}
+.card .cap{position:absolute;left:12px;bottom:10px;font-size:10px;letter-spacing:.14em;color:#fff;font-family:ui-monospace,monospace;z-index:2;text-shadow:0 1px 8px #000}
+.c1{width:238px;height:308px;left:5.5%;top:12%;transform:rotate(-7deg) rotateX(5deg) rotateY(-7deg);z-index:2}
+.c2{width:214px;height:276px;right:6.5%;top:9%;transform:rotate(6deg) rotateX(4deg) rotateY(7deg);z-index:2}
+.c5{width:150px;height:108px;right:23%;top:15%;transform:rotate(11deg) rotateX(6deg);z-index:2;filter:saturate(.4)}
+.c3{width:256px;height:154px;left:8%;bottom:7%;transform:rotate(4deg) rotateX(5deg) rotateY(-5deg);z-index:5}
+.c4{width:224px;height:142px;right:8%;bottom:10%;transform:rotate(-5deg) rotateX(5deg) rotateY(6deg);z-index:5}
+.card:hover{transform:rotate(0deg) rotateX(0deg) rotateY(0deg) scale(1.05);z-index:9}
+.scrollhint{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.85);font-size:12px;z-index:6;text-shadow:0 2px 10px #000;text-decoration:none;cursor:pointer;padding:8px 14px;border-radius:999px;transition:background .25s,color .25s}
+.scrollhint:hover{background:rgba(255,255,255,.14);color:#fff}
+.scrollhint .chev{vertical-align:-1px;margin-left:3px;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(2.5px)}}
+.tgl{position:absolute;left:20px;bottom:18px;z-index:7;display:flex;border:1px solid rgba(255,255,255,.35);border-radius:999px;overflow:hidden;background:rgba(0,0,0,.45);backdrop-filter:blur(10px)}
+.tgl button{border:0;background:transparent;color:#CFCFC8;padding:7px 14px;cursor:pointer;font-size:11.5px}
+.tgl button.on{background:#F5F5F2;color:#000;border-radius:999px}
+body.light .tgl button{color:#EDEDE8}body.light .tgl button.on{background:#111110;color:#F5F5F2}
+
+/* ---------- sections ---------- */
+section.block{padding:110px 22px;max-width:1060px;margin:auto;position:relative}
+.block h2{font-family:Newsreader,Georgia,serif;font-weight:400;font-size:clamp(34px,5vw,56px);text-align:center;line-height:1.12;margin:0 auto 10px;max-width:660px}
+.block h2 em{font-style:italic}
+.block .sub{text-align:center;color:var(--mut);margin:0 auto 36px;max-width:560px;line-height:1.6}
+.formglow{position:relative;max-width:1000px;margin:auto}
+.formglow .halo{position:absolute;inset:-30px;background:radial-gradient(ellipse 60% 80% at 50% 40%,rgba(120,100,230,.22),transparent 70%);filter:blur(10px);pointer-events:none}
+.formwrap{position:relative;max-width:620px;margin:auto;background:var(--glass);backdrop-filter:blur(20px) saturate(1.3);-webkit-backdrop-filter:blur(20px) saturate(1.3);border:1px solid var(--line);border-radius:24px;padding:30px;box-shadow:0 40px 90px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.1)}
+label.fl{display:block;font-size:11px;letter-spacing:.1em;color:var(--mut);margin:16px 0 7px;text-transform:uppercase}
+input,textarea{width:100%;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:999px;color:var(--txt);padding:13px 18px;font:inherit}
+body.light input,body.light textarea{background:rgba(255,255,255,.75)}
+textarea{border-radius:18px}
+input:focus,textarea:focus{outline:2px solid var(--txt)}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;border-radius:999px;padding:12px;border:1px solid var(--line);background:var(--segthumb);color:var(--txt);font-weight:600;cursor:pointer;transition:all .25s}
+.seg button.on-g{background:var(--btn);color:var(--btntxt);border-color:var(--btn)}
+.seg button.on-p{background:var(--btn);color:var(--btntxt);border-color:var(--btn)}
+.note{color:var(--mut);font-size:12px;margin-top:8px;text-align:center}
+.submitbtn{margin-top:20px;width:100%;background:#F5F5F2;color:#000;border:0;border-radius:999px;padding:15px;font-weight:600;font-size:15px;cursor:pointer;box-shadow:0 16px 36px rgba(0,0,0,.45);transition:transform .25s}
+.submitbtn:hover{transform:translateY(-2px)}
+body.light .submitbtn{background:#111110;color:#F5F5F2}
+.tabs{display:flex;gap:8px;justify-content:center;margin-bottom:22px}
+.tabs button{border:1px solid var(--line);background:transparent;color:var(--txt);border-radius:999px;padding:9px 18px;cursor:pointer}
+.tabs button.act{background:var(--btn);color:var(--btntxt);border-color:var(--btn)}
+table{width:100%;max-width:780px;margin:auto;border-collapse:separate;border-spacing:0 8px;font-size:14.5px}
+th{color:var(--mut);font-weight:500;font-size:11px;letter-spacing:.12em;padding:10px;text-align:left}
+td{padding:16px 12px;background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line);transition:transform .25s,box-shadow .25s}
+td:first-child{border-left:1px solid var(--line);border-radius:12px 0 0 12px}
+td:last-child{border-right:1px solid var(--line);border-radius:0 12px 12px 0}
+tr:hover td{transform:translateY(-2px);box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.rk{font-family:Newsreader,Georgia,serif;font-style:italic;font-size:19px;color:var(--mut)}
+.pillst{font-size:10.5px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--mut)}
+.pillst.ok{border-color:var(--txt);color:var(--txt)}
+.hidden{display:none}
+.manifesto{position:relative;padding:150px 22px;text-align:center;overflow:hidden}
+.manifesto img.bg{position:absolute;inset:-3%;width:106%;height:106%;object-fit:cover;filter:brightness(.22) saturate(.35) blur(1px)}
+.manifesto::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.72),rgba(0,0,0,.45) 25%,rgba(0,0,0,.45) 72%,rgba(0,0,0,.78)),radial-gradient(ellipse at 50% 40%,rgba(0,0,0,.25),rgba(0,0,0,.62))}
+.manifesto .inner{position:relative;z-index:2;max-width:800px;margin:auto;color:#F5F5F2}
+.manifesto .big{font-family:Newsreader,Georgia,serif;font-size:clamp(27px,4.2vw,42px);line-height:1.35;text-shadow:0 4px 30px rgba(0,0,0,.8)}
+.manifesto .hints{margin-top:48px;display:grid;grid-template-columns:1fr 1fr;gap:10px 44px;text-align:left;font-size:13.5px;line-height:1.65;color:#DCDCD6}
+.manifesto .hints b{color:#fff;font-family:Newsreader,Georgia,serif;font-style:italic;font-weight:500}
+footer{padding:28px;text-align:center;color:var(--mut);font-size:12px;border-top:1px solid var(--line)}
+@media(max-width:860px){.c2,.c5{display:none}.c1{width:124px;height:166px;left:3%;top:17%}.c3{width:146px;height:90px;left:4%;bottom:17%}.c4{width:138px;height:90px;right:4%;bottom:21%}.manifesto .hints{grid-template-columns:1fr}.nav a.hid{display:none}.wordmark{font-size:52px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+.gen{list-style:none;padding:0;margin:26px auto 8px;max-width:840px;text-align:left;display:grid;grid-template-columns:1fr 1fr;gap:12px 38px}
+.gen li{color:#E7E7E1;font-size:13.5px;line-height:1.62}
+.gen b{color:#fff}
+.lvlbox{background:rgba(0,0,0,.48);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:20px 22px;margin-top:14px;text-align:left;backdrop-filter:blur(10px);max-width:800px;margin-left:auto;margin-right:auto;transform:translateX(28px)}
+.lvlbox h4{font-family:'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.14em;font-size:11px;color:#C8F169;margin:20px 0 6px;text-transform:uppercase}
+.lvlbox h4:first-child{margin-top:0}
+.lvlbox ul{margin:6px 0 0;padding-left:18px}
+.lvlbox li{color:#DEDEDA;font-size:13.5px;line-height:1.65;margin-bottom:6px}
+@media(max-width:860px){.gen{grid-template-columns:1fr}.lvlbox{transform:none!important;max-width:100%!important}#hints .tabs{transform:none!important;max-width:100%!important;justify-content:center!important}}
+
+/* hints ladder (ported from V1) */
+.ladder{position:relative;padding-left:52px;max-width:900px;margin:28px auto 0;text-align:left}
+.node{position:relative;margin-bottom:14px}
+.node::before{display:none}
+.node::after{content:"";position:absolute;left:-34px;top:-14px;bottom:-14px;width:3px;background:#F5F5F2;z-index:1;border-radius:2px}
+.node:first-child::after{top:28px}
+.node:last-child::after{bottom:calc(100% - 28px)}
+
+
+.node.lvl::after{background:var(--lime)}
+.node.spec{margin-left:0}
+
+.node.spec::after{left:-34px}
+.node.branch.spec .bend{display:none}
+.node.branch.spec::after{top:-14px}
+.hcard{background:rgba(22,30,26,.78);border:1px solid rgba(154,178,160,.22);border-radius:14px;padding:20px 22px;box-shadow:0 18px 40px rgba(0,0,0,.24)}
+.hcard h3{margin:0 0 10px;font-size:15px;font-family:Archivo,sans-serif;font-weight:700;letter-spacing:-.01em;color:#fff}
+.hcard h3.row{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;margin:0}
+.hcard h3.row .chev{font-size:12px;color:var(--lime);transition:transform .2s}
+.hcard h3.row.collapsed .chev{transform:rotate(-90deg)}
+.hcard .collapsible{margin-top:12px}
+.hcard .collapsible.hidden{display:none}
+.hcard ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.hcard li{color:#E3E3DE;font-size:14px;line-height:1.7;font-family:Inter,sans-serif;padding-left:18px;position:relative}
+.hcard li::before{content:"";position:absolute;left:0;top:.72em;width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 3px rgba(200,241,105,.12)}
+.hcard li b{color:#fff;font-weight:600}
+.hlvl{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.14em;color:var(--lime);margin:0 0 10px}
+.hfork{font-size:13px;color:#D6D6D0;margin:0 0 10px;font-family:Inter,sans-serif}
+.hseg{display:flex;gap:8px}
+.hseg button{flex:1;border-radius:999px;padding:12px;border:1px solid rgba(255,255,255,.28);background:transparent;color:#F5F5F2;font-weight:700;cursor:pointer;font-size:14px;font-family:Inter,sans-serif}
+.hseg button.on{background:#F5F5F2;color:#000;border-color:#F5F5F2}
+@media(max-width:640px){
+ .ladder{padding-left:36px}
+ .node::after{left:-22px}
+ 
+ 
+ .node.spec{margin-left:0}.node.spec::after{left:-22px}
+ .node.branch.spec .bend{display:none}
+ .hseg{flex-direction:column}
+}
+
+</style></head><body>
+<nav class="nav"><span class="brand">Signal Hunters</span><span class="sp"></span>
+<a class="hid" href="#hints">Hints</a><a class="hid" href="#board">Leaderboard</a>
+<a class="pillbtn" href="#submit">Submit</a></nav>
+
+<header class="hero" id="hero">
+<div class="hero-bg" data-depth="14"><img src="assets/pks.jpg" alt=""></div>
+<div class="hero-shade"></div>
+<div class="orb a"></div><div class="orb b"></div>
+<div class="card c1" data-depth="22"><img src="assets/gbt.jpg" alt="Green Bank Telescope"><span class="cap">GREEN BANK · 100 M</span></div>
+<div class="card c2" data-depth="18"><img src="assets/pks.jpg" alt="Parkes Murriyang at night"><span class="cap">MURRIYANG · PARKES</span></div>
+<div class="card c5" data-depth="30"><img src="assets/gbt.jpg" alt="" style="filter:grayscale(1) contrast(1.15)"></div>
+<div class="wordmark" data-depth="6">Signal<br>Hunters</div>
+<div class="creditline mono" data-depth="7">Perihelion — Winter Projects Initiative by Equinox IITG × APC IITP<br>Radio Astronomy — Problem Statement</div>
+
+<div class="cta" data-depth="10"><a class="pri" href="#submit">Post your result</a><a class="sec" href="#board">See the board</a></div>
+<div class="card c3" data-depth="26"><svg viewBox="0 0 250 150" width="100%" height="100%" preserveAspectRatio="none"><rect width="250" height="150" fill="#17102A"/><polyline points="20,18 70,55 120,92 170,124 225,144" fill="none" stroke="#F5F5F2" stroke-width="3"/><polyline points="20,120 80,70 140,40 210,18" fill="none" stroke="#6E64A8" stroke-width="2"/></svg><span class="cap">DYN-SPEC · DRIFT</span></div>
+<div class="card c4" data-depth="24"><svg viewBox="0 0 220 140" width="100%" height="100%" preserveAspectRatio="none"><rect width="220" height="140" fill="#0D0D0D"/><path d="M10,105 C60,100 90,70 130,66 C160,63 180,60 212,78" fill="none" stroke="#F5F5F2" stroke-width="2.5"/><text x="12" y="24" fill="#8E8E8E" font-size="10" font-family="monospace">BANDPASS · GBT SPIKE CH64</text></svg><span class="cap">1.42 GHZ · WATER HOLE</span></div>
+<a class="scrollhint" href="#submit" data-depth="6">Scroll to post your result <svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l8 8 8-8"/></svg></a>
+<div class="tgl"><button id="tglD" class="on" onclick="setTheme(false)">Dark</button><button id="tglL" onclick="setTheme(true)">Light</button></div>
+</header>
+
+<section class="block" id="submit">
+<h2>Post your <em>signal.</em></h2>
+<p class="sub">Name, telescope, Drive link. Inside the folder: <span class="mono">submission.csv</span> + the code that reproduces it.</p>
+<div class="formglow"><div class="halo"></div>
+<form class="formwrap" onsubmit="return submitForm(event)">
+<label class="fl">Your name *</label><input id="nm" required placeholder="e.g. Anaya P." oninput="checkName()" autocomplete="name">
+<div class="note" id="dupWarn" style="display:none;text-align:left;color:var(--txt)"></div>
+<label class="fl">Telescope *</label>
+<div class="seg"><button type="button" id="sG" class="on-g" onclick="pick(0)">GBT · Phase 1</button><button type="button" id="sP" onclick="pick(1)">PKS · Phase 2</button></div>
+<label class="fl">Drive link *</label><input id="driveLink" required placeholder="https://drive.google.com/..." >
+<div class="note">Anyone-with-link sharing — folder contains submission.csv + code</div>
+<label class="fl">Remarks</label><textarea id="remarks" rows="3" placeholder="Approach in 1–2 lines"></textarea>
+<button class="submitbtn" id="submitBtn" type="submit">Post your result</button>
+<div class="note" id="submitStatus" style="display:none;text-align:left;margin-top:10px"></div>
+</form></div></section>
+
+<section class="block" id="board" style="padding-top:20px">
+<h2 class="serif" style="font-style:italic">Latest <em>signals.</em></h2>
+<p class="sub">Scores appear here after each scoring run.</p>
+<div class="tabs"><button id="tG" class="act" onclick="tab(0)">GBT · Phase 1</button><button id="tP" onclick="tab(1)">PKS · Phase 2</button></div>
+<table id="mG"><tr><th style="width:52px">RK</th><th>OBSERVER</th><th>SCORE</th><th>STATE</th></tr>
+<tr><td colspan="4" style="padding:28px 10px;color:#9a9a96;text-align:center;font-family:Inter,sans-serif">No results yet. Scores will appear here after scoring runs.</td></tr></table>
+<table id="mP" class="hidden"><tr><th style="width:52px">RK</th><th>OBSERVER</th><th>SCORE</th><th>STATE</th></tr>
+<tr><td colspan="4" style="padding:28px 10px;color:#9a9a96;text-align:center;font-family:Inter,sans-serif">No results yet. Scores will appear here after scoring runs.</td></tr></table>
+<p class="note" style="margin-top:16px">PKS entries calling ETI on over 10% of ungraded rows are void.</p></section>
+
+<section class="manifesto" id="hints">
+<img class="bg" src="assets/pks.jpg" alt="">
+<div class="inner">
+  <p class="big">Hints.</p>
+  <p style="color:#D8D8D2;max-width:640px;margin:14px auto 0;line-height:1.7;font-size:15px;font-family:Inter,sans-serif">General rules first, then pointers for your telescope — easy to hard. One connected path.</p>
+
+  <div class="ladder">
+    <div class="node"><div class="hcard">
+      <h3 class="row" id="genToggle" onclick="toggleGen()"><span>For both telescopes</span><span class="chev" id="genChev">▾</span></h3>
+      <div class="collapsible" id="genBody">
+      <ul>
+        <li>Plot all six panels for every label at the start.</li>
+        <li>0 = dropped row (missing), not low power.</li>
+        <li>Flatten per row across frequency. Time-median subtraction erases persistent RFI lines.</li>
+        <li>Sky signal: ON-only, drifting, and aligned across slew gaps — all three.</li>
+        <li>Real cadences: brightest line is often background interference. Find the ETI-shaped track separately.</li>
+        <li>Made-up rows teach rules; test is real only. Validate on <span class="mono">origin == real</span>.</li>
+      </ul>
+      </div>
+    </div></div>
+
+    <div class="node branch spec"><div class="hcard">
+      <p class="hfork">The path forks here — same sky, two instruments:</p>
+      <div class="hseg">
+        <button id="hG" class="on" onclick="hintTab(0)">GBT · Phase 1</button>
+        <button id="hP" onclick="hintTab(1)">PKS · Phase 2</button>
+      </div>
+    </div></div>
+
+    <div id="hintsG">
+      <div class="node lvl spec"><div class="hcard"><p class="hlvl">LEVEL 1 · START HERE</p><ul>
+        <li>Mask GBT channels <b>63–65</b> (instrument spike) — unmasked it wins noise line searches.</li>
+        <li>Per panel, search strongest straight lines (start channel + drift).</li>
+      </ul></div></div>
+      <div class="node lvl spec"><div class="hcard"><p class="hlvl">LEVEL 2 · CONNECT THE PANELS</p><ul>
+        <li>Check OFF panels <b>at the predicted track</b>. Near-zero OFF power = sky-like.</li>
+        <li>Use global time <span class="mono">t = panel×(16+slew)+row</span>; real tracks stay straight across gaps.</li>
+      </ul></div></div>
+      <div class="node lvl spec"><div class="hcard"><p class="hlvl">LEVEL 3 · TELL LOOK-ALIKES APART</p><ul>
+        <li>Still line in every panel = persistent RFI. Still + ON only = trap (planets drift).</li>
+        <li>Sum across channels for broad events: one sweep = FRB-like, repeating = pulsar-like, patchy ON = scintillation.</li>
+      </ul></div></div>
+    </div>
+
+    <div id="hintsP" class="hidden">
+      <div class="node lvl spec"><div class="hcard"><p class="hlvl">LEVEL 1 · EXPECT A SHIFT</p><ul>
+        <li>Parkes is noisier: tilted/rippled bandpass, no spike, more drops, bigger gain jumps. GBT thresholds don’t transfer.</li>
+        <li>Scale each cadence by its own robust noise level before comparing.</li>
+      </ul></div></div>
+      <div class="node lvl spec"><div class="hcard"><p class="hlvl">LEVEL 2 · CONVERT YOUR UNITS</p><ul>
+        <li>Convert drift: same physical drift = <b>0.64×</b> channels/step on PKS (<span class="mono">Hz/s = ch/step × Δν/Δt</span>). Search both units.</li>
+        <li>Sanity-check scaling/thresholds on the unlabelled PKS set.</li>
+      </ul></div></div>
+      <div class="node lvl spec"><div class="hcard"><p class="hlvl">LEVEL 3 · CALIBRATE THE ETI CALL</p><ul>
+        <li>Keep ETI rate well below 10% of ungraded rows — over 10% voids Phase 2.</li>
+        <li>Apply traps stricter (OFF leak, disconnect, zero drift). Augment gain/bandpass/dropouts; anchor on real GBT validation.</li>
+      </ul></div></div>
+    </div>
+  </div>
+</div>
+  </section>
+
+<script>
+
+function normName(t){return (t||'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim()}
+function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let prev=[...Array(n+1).keys()],cur=new Array(n+1);
+ for(let i=1;i<=m;i++){cur[0]=i;for(let j=1;j<=n;j++){cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]==b[j-1]?0:1))}const t=prev;prev=cur;cur=t}return prev[n]}
+function knownNames(){try{return JSON.parse(localStorage.getItem('sh_names')||'[]')}catch(e){return[]}}
+function checkName(fromSubmit){
+  const mine=normName(document.getElementById('nm').value); if(!mine){dupWarn.style.display='none';return true}
+  const pool=['anaya p','kabir m','meera k','rohan d','ishita r'].concat(knownNames().map(normName));
+  const hit=pool.find(x=>x===mine) || pool.find(x=>x.length>=5&&mine.length>=5&&lev(x,mine)<=2);
+  if(hit){dupWarn.style.display='block';dupWarn.textContent='A similar name (“'+hit+'”) is already on the board — posting again replaces that entry.';return !fromSubmit}
+  dupWarn.style.display='none'; return true;
+}
+function rememberName(){try{const a=knownNames(),v=document.getElementById('nm').value.trim();if(v&&!a.includes(v)){a.push(v);localStorage.setItem('sh_names',JSON.stringify(a))}}catch(e){}}
+
+function hintTab(i){const g=i==0;hG.classList.toggle('on',g);hP.classList.toggle('on',!g);hintsG.classList.toggle('hidden',!g);hintsP.classList.toggle('hidden',g)}
+function toggleGen(){const body=document.getElementById('genBody');const t=document.getElementById('genToggle');const closed=body.classList.toggle('hidden');t.classList.toggle('collapsed',closed);t.setAttribute('aria-expanded',String(!closed));}
+function setTheme(light){document.body.classList.toggle('light',light);tglD.classList.toggle('on',!light);tglL.classList.toggle('on',light)}
+const ENDPOINT='https://script.google.com/macros/s/AKfycbyztGxgEqKZHamNrPlGg1MYk_Oojx7SVDEQ3lDJBj7w-Rdxjs12uSmyqkaAsP9JGX_8Cw/exec';
+let selectedTelescope='GBT';
+function pick(i){selectedTelescope=i==0?'GBT':'PKS';sG.className=i==0?'on-g':'';sP.className=i==1?'on-p':'';tab(i)}
+function tab(i){const g=i==0;tG.classList.toggle('act',g);tP.classList.toggle('act',!g);mG.classList.toggle('hidden',!g);mP.classList.toggle('hidden',g)}
+function normName(v){return (v||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();}
+function checkName(strict){
+  const v=document.getElementById('nm').value;
+  const n=normName(v);
+  const warn=document.getElementById('dupWarn');
+  const key='sh_names_v1';
+  let names=[]; try{names=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){names=[]}
+  if(!n){warn.style.display='none';return true;}
+  const hit=names.find(x=>x===n);
+  if(hit){warn.style.display='block';warn.textContent='This name was already used on this browser. Use the same spelling as before, or add an initial.';return !strict;}
+  warn.style.display='none';return true;
+}
+function rememberName(){
+  const n=normName(document.getElementById('nm').value); if(!n) return;
+  const key='sh_names_v1'; let names=[]; try{names=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){names=[]}
+  if(!names.includes(n)){names.push(n); localStorage.setItem(key, JSON.stringify(names));}
+}
+async function submitForm(e){
+  e.preventDefault();
+  if(!checkName(true)) return false;
+  const btn=document.getElementById('submitBtn');
+  const status=document.getElementById('submitStatus');
+  const name=document.getElementById('nm').value.trim();
+  const drive_link=document.getElementById('driveLink').value.trim();
+  const remarks=document.getElementById('remarks').value.trim();
+  if(!name||!drive_link){return false;}
+  btn.disabled=true; btn.textContent='Submitting...';
+  status.style.display='block'; status.textContent='Sending submission...';
+  try{
+    await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({name,telescope:selectedTelescope,remarks,drive_link})});
+    rememberName();
+    status.textContent='Submission received. Scores appear on the board after scoring runs.';
+    btn.textContent='Submitted';
+    e.target.reset();
+    selectedTelescope='GBT'; sG.className='on-g'; sP.className='';
+  }catch(err){
+    console.error(err);
+    status.textContent='Could not submit. Check your connection and try again.';
+    btn.disabled=false; btn.textContent='Post your result';
+  }
+  return false;
+}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const hero=document.getElementById('hero'), layers=document.querySelectorAll('[data-depth]');
+  hero.addEventListener('pointermove',e=>{
+    const r=hero.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+    layers.forEach(el=>{const d=+el.dataset.depth; el.style.translate=(x*d)+'px '+(y*d)+'px'});
+  });
+  hero.addEventListener('pointerleave',()=>layers.forEach(el=>el.style.translate='0px 0px'));
+}
+</script></body></html>
