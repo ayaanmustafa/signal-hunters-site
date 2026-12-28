@@ -308,6 +308,15 @@ function rememberName(){
   const key='sh_names_v1'; let names=[]; try{names=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){names=[]}
   if(!names.includes(n)){names.push(n); localStorage.setItem(key, JSON.stringify(names));}
 }
+function isAllowedDriveLink(link){
+  return /^https:\/\/(drive\.google\.com|docs\.google\.com)\//i.test((link||'').trim());
+}
+function showSubmitError(msg){
+  const status=document.getElementById('submitStatus');
+  const btn=document.getElementById('submitBtn');
+  status.style.display='block'; status.textContent=msg;
+  btn.disabled=false; btn.textContent='Retry';
+}
 async function submitForm(e){
   e.preventDefault();
   if(!checkName(true)) return false;
@@ -316,11 +325,26 @@ async function submitForm(e){
   const name=document.getElementById('nm').value.trim();
   const drive_link=document.getElementById('driveLink').value.trim();
   const remarks=document.getElementById('remarks').value.trim();
-  if(!name||!drive_link){return false;}
+  if(!name || !drive_link){
+    showSubmitError('Name and Drive link are required.');
+    return false;
+  }
+  if(name.length > 80){ showSubmitError('Name is too long (max 80 characters).'); return false; }
+  if(remarks.length > 500){ showSubmitError('Remarks are too long (max 500 characters).'); return false; }
+  if(!isAllowedDriveLink(drive_link)){
+    showSubmitError('Use a Google Drive or Google Docs link (https://drive.google.com/...).');
+    return false;
+  }
   btn.disabled=true; btn.textContent='Submitting...';
   status.style.display='block'; status.textContent='Sending submission...';
   try{
-    await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({name,telescope:selectedTelescope,remarks,drive_link})});
+    const res = await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({name,telescope:selectedTelescope,remarks,drive_link})});
+    let data = null;
+    try{ data = await res.json(); }catch(_){ data = null; }
+    if(!res.ok || !data || data.ok !== true){
+      showSubmitError('Oops, an error occurred. Retry.');
+      return false;
+    }
     rememberName();
     status.textContent='Submission received. Scores appear on the board after scoring runs.';
     btn.textContent='Submitted';
@@ -328,8 +352,7 @@ async function submitForm(e){
     selectedTelescope='GBT'; sG.className='on-g'; sP.className='';
   }catch(err){
     console.error(err);
-    status.textContent='Could not submit. Check your connection and try again.';
-    btn.disabled=false; btn.textContent='Post your result';
+    showSubmitError('Oops, an error occurred. Retry.');
   }
   return false;
 }
