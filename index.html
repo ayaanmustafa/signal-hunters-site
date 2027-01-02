@@ -279,7 +279,7 @@ function checkName(fromSubmit){
   const mine=normName(document.getElementById('nm').value); if(!mine){dupWarn.style.display='none';return true}
   const pool=['anaya p','kabir m','meera k','rohan d','ishita r'].concat(knownNames().map(normName));
   const hit=pool.find(x=>x===mine) || pool.find(x=>x.length>=5&&mine.length>=5&&lev(x,mine)<=2);
-  if(hit){dupWarn.style.display='block';dupWarn.textContent='A similar name (“'+hit+'”) is already on the board — posting again replaces that entry.';return !fromSubmit}
+  /* duplicate-name check disabled */ if(false){}
   dupWarn.style.display='none'; return true;
 }
 function rememberName(){try{const a=knownNames(),v=document.getElementById('nm').value.trim();if(v&&!a.includes(v)){a.push(v);localStorage.setItem('sh_names',JSON.stringify(a))}}catch(e){}}
@@ -300,7 +300,7 @@ function checkName(strict){
   let names=[]; try{names=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){names=[]}
   if(!n){warn.style.display='none';return true;}
   const hit=names.find(x=>x===n);
-  if(hit){warn.style.display='block';warn.textContent='This name was already used on this browser. Use the same spelling as before, or add an initial.';return !strict;}
+  if(hit){warn.style.display='none';/* duplicate-name browser check disabled */ return true;}
   warn.style.display='none';return true;
 }
 function rememberName(){
